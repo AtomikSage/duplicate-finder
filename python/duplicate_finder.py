@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 """
 Duplicate Finder — поиск дублей файлов по размеру и SHA-256.
 Веб-интерфейс: http://localhost:5030
@@ -332,7 +332,8 @@ class Handler(BaseHTTPRequestHandler):
 
 def main():
     hide_console()
-    webbrowser.open(f"http://localhost:{PORT}")
+    if not os.environ.get("EMBEDDED"):
+        webbrowser.open(f"http://localhost:{PORT}")
 
     def watchdog():
         while True:
